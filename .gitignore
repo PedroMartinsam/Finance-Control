@@ -1,0 +1,5 @@
+# cópias de segurança e exportações contêm suas finanças: nunca publique
+*.json
+*.csv
+.env*
+node_modules/

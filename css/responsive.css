@@ -1,0 +1,41 @@
+@media (max-width: 1020px) { .hero { grid-template-columns: 1fr; gap: 24px; } .grid-2 { grid-template-columns: minmax(0, 1fr); } .filters { grid-template-columns: repeat(3, minmax(0, 1fr)); } .search { grid-column: 1 / -1; } }
+@media (max-width: 960px) {
+  /* a tabela de movimentações vira lista */
+  .entries thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .entries, .entries tbody { display: block; }
+  .panel.flush { padding: 4px 14px; }
+  .entries tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 10px; padding: 10px 0; border-bottom: 1px solid var(--line); } .entries tr:last-child { border: 0; }
+  .entries td { border: 0; padding: 0; }
+  .entries .c-desc { grid-column: 1; grid-row: 1; } .entries .c-val { grid-column: 2; grid-row: 1; align-self: center; }
+  .entries .c-date { grid-column: 1; grid-row: 2; padding-left: 46px; font-size: 0.8125rem; } .entries .c-cat, .entries .c-acc { grid-column: 1; padding-left: 46px; font-size: 0.8125rem; }
+  .entries .c-act { grid-column: 2; grid-row: 2 / span 3; align-self: end; width: auto; }
+  .entries .desc > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+}
+@media (max-width: 760px) {
+  :root { --gap: 14px; }
+  #app { display: block; }
+  .sidebar { display: none; }
+  main { padding: 16px 14px calc(100px + env(safe-area-inset-bottom)); }
+  h1 { font-size: 1.5rem; }
+  .bottombar { position: fixed; z-index: 10; inset: auto 0 0; display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--line); }
+  .bottombar .nav-link { flex-direction: column; justify-content: center; gap: 3px; min-height: 52px; padding: 0; font-size: 0.75rem; min-width: 0; }
+  .bottombar .nav-link[aria-current] { background: none; }
+  .fab { justify-self: center; display: grid; place-items: center; width: 54px; height: 54px; border: 0; border-radius: 16px; background: var(--primary); color: var(--on-primary); } .fab .icon { width: 26px; height: 26px; stroke-width: 2.25; }
+  .btn.is-small { min-height: 44px; } .btn-icon { width: 44px; height: 44px; } .month-nav select, .btn-link, .chip { min-height: 44px; }
+  .search .btn.is-small { min-height: 36px; } th, td { padding-right: 6px; } .num { padding-left: 6px; padding-right: 0; } .table-wrap table { font-size: 0.875rem; }
+  .page-head .month-nav { order: 3; width: 100%; margin-left: -10px; }
+  .panel { padding: 16px; } .hero { padding: 18px 16px; }
+  .figures { gap: 12px 10px; } .figures dd { font-size: 1.0625rem; } .figures small { font-size: 0.75rem; }
+  .hero-month .figures, .figures.panel, .panel .figures { grid-template-columns: 1fr; gap: 10px; }
+  .figures > div { display: grid; grid-template-columns: 1fr auto; align-items: baseline; column-gap: 12px; } .figures dt { font-size: 0.9375rem; } .figures small { grid-column: 1 / -1; }
+  .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); } .filters > select:nth-of-type(3) { grid-column: 1 / -1; }
+  input, select, textarea { font-size: 1rem; }
+  /* formulários ocupam a tela toda */
+  .dialog { width: 100vw; max-width: none; max-height: none; height: auto; margin: auto 0 0; border-width: 1px 0 0; border-radius: 16px 16px 0 0; }
+  .dialog:has(.dialog-form) { height: 100dvh; border-radius: 0; border: 0; }
+  .dialog-foot > .btn { flex: 1; } .foot-actions { width: 100%; margin: 0 -12px; }
+  .toasts { left: 14px; right: 14px; max-width: none; bottom: calc(84px + env(safe-area-inset-bottom)); } #alerts { top: 14px; }
+}
+@media (max-width: 420px) { .with-action button.row-item { flex-wrap: wrap; gap: 0 12px; } .with-action button.row-item .row-main { flex: 1 0 calc(100% - 46px); } .with-action button.row-item .row-end { padding-left: 46px; align-items: flex-start; } }
+@media (max-width: 380px) { .month-nav .btn { padding: 0 6px; } .segmented span { padding: 0 6px; font-size: 0.875rem; } }
+@media print { .sidebar, .bottombar, .toasts, .btn, .btn-icon { display: none !important; } }
