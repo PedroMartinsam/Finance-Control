@@ -1,6 +1,31 @@
 # Finance Control
 
-Controle financeiro pessoal: receitas, despesas, contas a pagar com recorrência, cartões com parcelas, metas, limite mensal e relatórios. HTML, CSS e JavaScript puros no GitHub Pages; dados, login e regras no Supabase.
+Sistema web de controle financeiro pessoal. Mostra quanto você tem, quanto gasta, onde gasta e o que ainda vai vencer.
+
+Feito com HTML, CSS e JavaScript puros, sem framework e sem etapa de build. O site fica no GitHub Pages; os dados, o login e as regras ficam no Supabase.
+
+## Funcionalidades
+
+- **Painel** do mês: saldo, receitas, despesas, próximas contas, últimas movimentações e gráficos
+- **Receitas, despesas e transferências** entre contas, com lançamento rápido
+- **Contas a pagar** com recorrência semanal, mensal ou anual, aviso de atraso e opção de desfazer o pagamento
+- **Cartões de crédito** com limite, faturas, parcelas e estornos, sem contar a despesa duas vezes ao pagar a fatura
+- **Histórico** com busca, filtros, edição e exclusão
+- **Planejamento**: metas, limite mensal de gastos, economia e evolução do patrimônio
+- **Relatórios** mensais e anuais, com exportação em CSV
+- Tema escuro, para computador e celular
+
+## Tecnologias
+
+HTML5, CSS3, JavaScript (ES Modules), Supabase (Auth, PostgreSQL e Row Level Security) e Chart.js.
+
+## Segurança
+
+- Cada usuário só acessa os próprios registros, por regras de RLS no banco.
+- As regras de negócio e as somas rodam no banco, não no navegador.
+- Este repositório não contém dados financeiros nem chaves secretas. A chave `sb_publishable_` em `js/config/config.js` é pública por natureza.
+
+> Vai usar uma cópia deste projeto? Crie o seu próprio projeto no Supabase e troque a URL e a chave, como no passo 3 abaixo.
 
 ## Instalação (cerca de 20 minutos)
 
@@ -34,7 +59,14 @@ Se um deles ficar diferente, a tela de login avisa qual.
 
 No plano gratuito do GitHub, o Pages exige repositório público. Isso é seguro aqui: o código não contém nenhum dado seu.
 
-Para abrir no computador, use um servidor local (`python3 -m http.server`); abrir o arquivo com dois cliques não funciona, porque o navegador bloqueia módulos.
+### Rodar no computador
+Abrir o arquivo com dois cliques não funciona, porque o navegador bloqueia módulos. Com o Python instalado, rode dentro da pasta do projeto e acesse `http://localhost:8000`:
+
+```
+py -m http.server 8000
+```
+
+No Mac ou Linux, use `python3` no lugar de `py`.
 
 ## Credenciais: o que pode e o que não pode
 
